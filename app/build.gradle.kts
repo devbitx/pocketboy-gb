@@ -25,8 +25,11 @@ android {
             isShrinkResources = false
         }
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // Signed with the auto-generated debug key so the APK can be sideloaded directly.
+            // debuggable remains false, and R8 strips the disabled diagnostics paths.
+            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
