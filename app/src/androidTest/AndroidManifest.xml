@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- A test-only content provider proves that the runtime accepts a SAF-style URI, not a path. -->
+    <provider
+        android:name="eu.rekawek.coffeegb.android.FixtureRomProvider"
+        android:authorities="eu.rekawek.coffeegb.android.test.fixture"
+        android:process=":fixture"
+        android:exported="true" />
+    <provider
+        android:name="eu.rekawek.coffeegb.android.FixtureDocumentTreeProvider"
+        android:authorities="eu.rekawek.coffeegb.android.test.browser"
+        android:exported="true" />
+  </application>
+</manifest>
